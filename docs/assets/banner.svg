@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <style>
+    .pill { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+    .title { animation: fade .8s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-18px,10px); } }
+    .orb { animation: drift 9s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .pill,.title,.orb { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101F3A"/><stop offset="1" stop-color="#1F3864"/></linearGradient>
+    <radialGradient id="o1"><stop offset="0" stop-color="#2A9D8F" stop-opacity=".55"/><stop offset="1" stop-color="#2A9D8F" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o2"><stop offset="0" stop-color="#F4A261" stop-opacity=".45"/><stop offset="1" stop-color="#F4A261" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#FFFFFF" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1200" height="290" rx="20" fill="url(#g)"/>
+  <rect width="1200" height="290" rx="20" fill="url(#grid)"/>
+  <circle class="orb" cx="1080" cy="40" r="190" fill="url(#o1)"/>
+  <circle class="orb" cx="840" cy="300" r="150" fill="url(#o2)" style="animation-delay:-4s"/>
+  <g class="title">
+    <text x="60" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#2A9D8F">BUSINESS ANALYSIS  &#183;  AUTOMATION  &#183;  EUC GOVERNANCE</text>
+    <text x="60" y="114" font-size="46" font-weight="800" fill="#FFFFFF">Rose Hall EUC Governance Lab</text>
+    <text x="60" y="146" font-size="19" fill="#C9D7EE">Find every risky spreadsheet, macro and script. Prove what's wrong. Fix it with tested automation.</text>
+  </g>
+  <g class="pill" style="animation-delay:0.25s"><rect x="60" y="166" width="250" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.18"/><text x="82" y="206" font-size="32" font-weight="700" fill="#FFFFFF">12</text><text x="82" y="234" font-size="15" fill="#C9D7EE">EUC tools reviewed</text></g><g class="pill" style="animation-delay:0.40s"><rect x="330" y="166" width="250" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.18"/><text x="352" y="206" font-size="32" font-weight="700" fill="#FFFFFF">31</text><text x="352" y="234" font-size="15" fill="#C9D7EE">control gaps found</text></g><g class="pill" style="animation-delay:0.55s"><rect x="600" y="166" width="250" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.18"/><text x="622" y="206" font-size="32" font-weight="700" fill="#FFFFFF">8</text><text x="622" y="234" font-size="15" fill="#C9D7EE">risks escalated</text></g><g class="pill" style="animation-delay:0.70s"><rect x="870" y="166" width="250" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.18"/><text x="892" y="206" font-size="32" font-weight="700" fill="#FFFFFF">2,080</text><text x="892" y="234" font-size="15" fill="#C9D7EE">hours/yr to automate</text></g>
+</svg>

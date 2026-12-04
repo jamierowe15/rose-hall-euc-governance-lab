@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="572" viewBox="0 0 900 572" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="572" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+<text x="28" y="42" font-size="22" font-weight="700" fill="#1B1B1B">Risk score by tool</text>
+<text x="28" y="66" font-size="14" fill="#5F6B7A">Criticality weight x severity of open gaps (colour = rating)</text>
+<style>.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}.val{animation:fade .5s ease-out both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes fade{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion: reduce){.bar,.val{animation:none}}</style>
+<text x="318" y="104" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-001  Daily Trade Exceptions Report.</text>
+<rect x="330" y="86" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.15s" x="330" y="86" width="480" height="26" rx="6" fill="#E76F51"/>
+<text class="val" style="animation-delay:0.75s" x="820" y="104" font-size="14" font-weight="700" fill="#1B1B1B">48</text>
+<text x="318" y="142" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-010  Transfer Rejects Tracker.accdb</text>
+<rect x="330" y="124" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.22s" x="330" y="124" width="480" height="26" rx="6" fill="#E76F51"/>
+<text class="val" style="animation-delay:0.82s" x="820" y="142" font-size="14" font-weight="700" fill="#1B1B1B">48</text>
+<text x="318" y="180" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-006  Onboarding KYC Checklist.xlsx</text>
+<rect x="330" y="162" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.29s" x="330" y="162" width="300" height="26" rx="6" fill="#E76F51"/>
+<text class="val" style="animation-delay:0.89s" x="640" y="180" font-size="14" font-weight="700" fill="#1B1B1B">30</text>
+<text x="318" y="218" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-007  Fee Accrual Calculator.xlsm</text>
+<rect x="330" y="200" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.36s" x="330" y="200" width="270" height="26" rx="6" fill="#E76F51"/>
+<text class="val" style="animation-delay:0.96s" x="610" y="218" font-size="14" font-weight="700" fill="#1B1B1B">27</text>
+<text x="318" y="256" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-004  Statement QA Checker.py</text>
+<rect x="330" y="238" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.43s" x="330" y="238" width="140" height="26" rx="6" fill="#F4A261"/>
+<text class="val" style="animation-delay:1.03s" x="480" y="256" font-size="14" font-weight="700" fill="#1B1B1B">14</text>
+<text x="318" y="294" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-002  Account Transfer Tracker.xlsx</text>
+<rect x="330" y="276" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.50s" x="330" y="276" width="120" height="26" rx="6" fill="#F4A261"/>
+<text class="val" style="animation-delay:1.10s" x="460" y="294" font-size="14" font-weight="700" fill="#1B1B1B">12</text>
+<text x="318" y="332" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-005  Mutual Fund NAV Variance.xlsx</text>
+<rect x="330" y="314" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.57s" x="330" y="314" width="60" height="26" rx="6" fill="#2A9D8F"/>
+<text class="val" style="animation-delay:1.17s" x="400" y="332" font-size="14" font-weight="700" fill="#1B1B1B">6</text>
+<text x="318" y="370" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-012  Client Letter Mail Merge.docm</text>
+<rect x="330" y="352" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.64s" x="330" y="352" width="20" height="26" rx="6" fill="#2A9D8F"/>
+<text class="val" style="animation-delay:1.24s" x="360" y="370" font-size="14" font-weight="700" fill="#1B1B1B">2</text>
+<text x="318" y="408" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-003  Cash Reconciliation.xlsm</text>
+<rect x="330" y="390" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.71s" x="330" y="390" width="4" height="26" rx="6" fill="#57A773"/>
+<text class="val" style="animation-delay:1.31s" x="344" y="408" font-size="14" font-weight="700" fill="#1B1B1B">0</text>
+<text x="318" y="446" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-008  Corporate Actions Log.xlsx</text>
+<rect x="330" y="428" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.78s" x="330" y="428" width="4" height="26" rx="6" fill="#57A773"/>
+<text class="val" style="animation-delay:1.38s" x="344" y="446" font-size="14" font-weight="700" fill="#1B1B1B">0</text>
+<text x="318" y="484" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-009  Ops Volume Dashboard.pbix</text>
+<rect x="330" y="466" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.85s" x="330" y="466" width="4" height="26" rx="6" fill="#57A773"/>
+<text class="val" style="animation-delay:1.45s" x="344" y="484" font-size="14" font-weight="700" fill="#1B1B1B">0</text>
+<text x="318" y="522" font-size="14" fill="#1B1B1B" text-anchor="end">EUC-011  Trade Break Aging.py</text>
+<rect x="330" y="504" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.92s" x="330" y="504" width="4" height="26" rx="6" fill="#57A773"/>
+<text class="val" style="animation-delay:1.52s" x="344" y="522" font-size="14" font-weight="700" fill="#1B1B1B">0</text>
+</svg>

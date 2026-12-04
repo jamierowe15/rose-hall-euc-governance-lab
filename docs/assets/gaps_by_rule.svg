@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="420" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+<text x="28" y="42" font-size="22" font-weight="700" fill="#1B1B1B">Where the control gaps are</text>
+<text x="28" y="66" font-size="14" fill="#5F6B7A">Number of tools failing each governance rule</text>
+<style>.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}.val{animation:fade .5s ease-out both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes fade{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion: reduce){.bar,.val{animation:none}}</style>
+<text x="318" y="104" font-size="14" fill="#1B1B1B" text-anchor="end">Version control for Medium/High tools</text>
+<rect x="330" y="86" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.15s" x="330" y="86" width="480" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:0.75s" x="820" y="104" font-size="14" font-weight="700" fill="#1B1B1B">6</text>
+<text x="318" y="142" font-size="14" fill="#1B1B1B" text-anchor="end">Procedure documentation exists</text>
+<rect x="330" y="124" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.22s" x="330" y="124" width="480" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:0.82s" x="820" y="142" font-size="14" font-weight="700" fill="#1B1B1B">6</text>
+<text x="318" y="180" font-size="14" fill="#1B1B1B" text-anchor="end">Tested within policy window (180 days ...</text>
+<rect x="330" y="162" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.29s" x="330" y="162" width="320" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:0.89s" x="660" y="180" font-size="14" font-weight="700" fill="#1B1B1B">4</text>
+<text x="318" y="218" font-size="14" fill="#1B1B1B" text-anchor="end">Reviewed in the last 365 days</text>
+<rect x="330" y="200" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.36s" x="330" y="200" width="320" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:0.96s" x="660" y="218" font-size="14" font-weight="700" fill="#1B1B1B">4</text>
+<text x="318" y="256" font-size="14" fill="#1B1B1B" text-anchor="end">Access restricted when client data is ...</text>
+<rect x="330" y="238" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.43s" x="330" y="238" width="320" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:1.03s" x="660" y="256" font-size="14" font-weight="700" fill="#1B1B1B">4</text>
+<text x="318" y="294" font-size="14" fill="#1B1B1B" text-anchor="end">Change log for high-criticality tools</text>
+<rect x="330" y="276" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.50s" x="330" y="276" width="320" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:1.10s" x="660" y="294" font-size="14" font-weight="700" fill="#1B1B1B">4</text>
+<text x="318" y="332" font-size="14" fill="#1B1B1B" text-anchor="end">Backup owner for high-criticality tools</text>
+<rect x="330" y="314" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.57s" x="330" y="314" width="160" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:1.17s" x="500" y="332" font-size="14" font-weight="700" fill="#1B1B1B">2</text>
+<text x="318" y="370" font-size="14" fill="#1B1B1B" text-anchor="end">Accountable owner assigned</text>
+<rect x="330" y="352" width="480" height="26" rx="6" fill="#F1F4F8"/>
+<rect class="bar" style="animation-delay:0.64s" x="330" y="352" width="80" height="26" rx="6" fill="#1F3864"/>
+<text class="val" style="animation-delay:1.24s" x="420" y="370" font-size="14" font-weight="700" fill="#1B1B1B">1</text>
+</svg>
