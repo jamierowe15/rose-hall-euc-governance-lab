@@ -1,0 +1,13 @@
+euc_id,name,type,business_process,owner,criticality,client_data,users,gap_count,risk_score,risk_rating,annual_manual_hours
+EUC-001,Daily Trade Exceptions Report.xlsm,VBA Macro,Trade processing,A. Singh,High,Y,4,7,48,High,312
+EUC-002,Account Transfer Tracker.xlsx,Excel Workbook,Account transfers,M. Chen,High,Y,8,2,12,Medium,260
+EUC-003,Cash Reconciliation.xlsm,VBA Macro,Cash processing,L. Brown,High,Y,3,0,0,Compliant,156
+EUC-004,Statement QA Checker.py,Python Script,Client statements,J. Okafor,Medium,Y,2,3,14,Medium,104
+EUC-005,Mutual Fund NAV Variance.xlsx,Excel Workbook,Fund pricing,S. Martin,High,N,5,1,6,Low,208
+EUC-006,Onboarding KYC Checklist.xlsx,Excel Workbook,Account onboarding,,Medium,Y,12,6,30,High,364
+EUC-007,Fee Accrual Calculator.xlsm,VBA Macro,Fee billing,P. Garcia,High,Y,2,4,27,High,156
+EUC-008,Corporate Actions Log.xlsx,Excel Workbook,Corporate actions,R. Patel,Low,N,6,0,0,Compliant,52
+EUC-009,Ops Volume Dashboard.pbix,Power BI Report,Management reporting,K. Wong,Medium,N,25,0,0,Compliant,0
+EUC-010,Transfer Rejects Tracker.accdb,Access Database,Account transfers,D. Lee,High,Y,6,7,48,High,416
+EUC-011,Trade Break Aging.py,Python Script,Trade processing,A. Singh,Medium,N,3,0,0,Compliant,52
+EUC-012,Client Letter Mail Merge.docm,Word Macro,Client communications,S. Martin,Low,Y,10,1,2,Low,104

@@ -1,0 +1,11 @@
+// Create each measure separately: Modeling > New measure, paste one line.
+// Put the first five in table dim_euc and the last two in table fact_gaps.
+
+Total EUCs = DISTINCTCOUNT ( dim_euc[euc_id] )
+Compliant EUCs = CALCULATE ( [Total EUCs], dim_euc[gap_count] = 0 )
+% Compliant = DIVIDE ( [Compliant EUCs], [Total EUCs] )
+Client Data EUCs With Gaps = CALCULATE ( [Total EUCs], dim_euc[client_data] = "Y", dim_euc[gap_count] > 0 )
+Automatable Hours = SUM ( dim_euc[annual_manual_hours] )
+
+Open Gaps = COUNTROWS ( fact_gaps )
+High Severity Gaps = CALCULATE ( [Open Gaps], fact_gaps[severity] = "High" )

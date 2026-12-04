@@ -1,0 +1,13 @@
+{
+  "description": "EUC governance standard used by the lab review. Each rule is checked against every inventory record.",
+  "rules": [
+    {"id": "G01", "name": "Accountable owner assigned", "severity": "High", "remediation": "Business manager assigns a named owner"},
+    {"id": "G02", "name": "Backup owner for high-criticality tools", "severity": "Medium", "remediation": "Name a trained backup owner"},
+    {"id": "G03", "name": "Tested within policy window (180 days High, 365 days other)", "severity": "High", "remediation": "Re-test and attach evidence to the inventory record"},
+    {"id": "G04", "name": "Reviewed in the last 365 days", "severity": "Medium", "remediation": "Owner completes annual attestation"},
+    {"id": "G05", "name": "Version control for Medium/High tools", "severity": "Medium", "remediation": "Store in Git or a versioned SharePoint library"},
+    {"id": "G06", "name": "Access restricted when client data is present", "severity": "High", "remediation": "Restrict to named users; remove shared-drive access"},
+    {"id": "G07", "name": "Procedure documentation exists", "severity": "Medium", "remediation": "Write a procedure with inputs, steps, outputs and controls"},
+    {"id": "G08", "name": "Change log for high-criticality tools", "severity": "Medium", "remediation": "Start a change log; changes approved before use"}
+  ]
+}

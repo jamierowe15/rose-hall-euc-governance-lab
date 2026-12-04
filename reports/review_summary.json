@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-04",
+  "euc_count": 12,
+  "gap_count": 31,
+  "compliant": 4,
+  "ratings": {
+    "High": 4,
+    "Medium": 2,
+    "Compliant": 4,
+    "Low": 2
+  },
+  "gaps_by_rule": {
+    "Backup owner for high-criticality tools": 2,
+    "Tested within policy window (180 days High, 365 days other)": 4,
+    "Reviewed in the last 365 days": 4,
+    "Version control for Medium/High tools": 6,
+    "Access restricted when client data is present": 4,
+    "Procedure documentation exists": 6,
+    "Change log for high-criticality tools": 4,
+    "Accountable owner assigned": 1
+  },
+  "escalations": 8,
+  "opportunity_hours": 2080
+}

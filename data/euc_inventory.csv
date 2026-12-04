@@ -1,0 +1,13 @@
+euc_id,name,type,business_process,owner,backup_owner,criticality,client_data,last_tested,last_reviewed,version_control,access_restricted,documented,change_log,manual_hours_per_week,users
+EUC-001,Daily Trade Exceptions Report.xlsm,VBA Macro,Trade processing,A. Singh,,High,Y,2025-11-03,2025-12-01,N,N,N,N,6,4
+EUC-002,Account Transfer Tracker.xlsx,Excel Workbook,Account transfers,M. Chen,R. Patel,High,Y,2026-09-15,2026-10-01,N,Y,Y,N,5,8
+EUC-003,Cash Reconciliation.xlsm,VBA Macro,Cash processing,L. Brown,K. Wong,High,Y,2026-08-20,2026-08-20,Y,Y,Y,Y,3,3
+EUC-004,Statement QA Checker.py,Python Script,Client statements,J. Okafor,,Medium,Y,2026-02-10,2025-06-30,Y,N,N,Y,2,2
+EUC-005,Mutual Fund NAV Variance.xlsx,Excel Workbook,Fund pricing,S. Martin,D. Lee,High,N,2026-10-30,2026-11-15,N,Y,Y,Y,4,5
+EUC-006,Onboarding KYC Checklist.xlsx,Excel Workbook,Account onboarding,,,Medium,Y,,2025-03-12,N,N,N,N,7,12
+EUC-007,Fee Accrual Calculator.xlsm,VBA Macro,Fee billing,P. Garcia,A. Singh,High,Y,2025-07-01,2026-01-20,N,Y,N,N,3,2
+EUC-008,Corporate Actions Log.xlsx,Excel Workbook,Corporate actions,R. Patel,M. Chen,Low,N,2026-06-01,2026-06-01,Y,Y,Y,Y,1,6
+EUC-009,Ops Volume Dashboard.pbix,Power BI Report,Management reporting,K. Wong,,Medium,N,2026-11-01,2026-11-01,Y,Y,Y,N,0,25
+EUC-010,Transfer Rejects Tracker.accdb,Access Database,Account transfers,D. Lee,,High,Y,2024-12-15,2025-01-10,N,N,N,N,8,6
+EUC-011,Trade Break Aging.py,Python Script,Trade processing,A. Singh,J. Okafor,Medium,N,2026-10-12,2026-10-12,Y,Y,Y,Y,1,3
+EUC-012,Client Letter Mail Merge.docm,Word Macro,Client communications,S. Martin,,Low,Y,2026-04-04,2026-04-04,N,Y,N,N,2,10

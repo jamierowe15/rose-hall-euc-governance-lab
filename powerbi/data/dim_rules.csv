@@ -1,0 +1,9 @@
+id,name,severity,remediation
+G01,Accountable owner assigned,High,Business manager assigns a named owner
+G02,Backup owner for high-criticality tools,Medium,Name a trained backup owner
+G03,"Tested within policy window (180 days High, 365 days other)",High,Re-test and attach evidence to the inventory record
+G04,Reviewed in the last 365 days,Medium,Owner completes annual attestation
+G05,Version control for Medium/High tools,Medium,Store in Git or a versioned SharePoint library
+G06,Access restricted when client data is present,High,Restrict to named users; remove shared-drive access
+G07,Procedure documentation exists,Medium,"Write a procedure with inputs, steps, outputs and controls"
+G08,Change log for high-criticality tools,Medium,Start a change log; changes approved before use
