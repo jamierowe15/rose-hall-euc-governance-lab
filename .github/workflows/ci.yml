@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate sample data
+        run: python src/generate_data.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Governance review
+        run: python src/euc_review.py
+      - name: Python macro replacement
+        run: python src/trade_exceptions.py data/trades.csv reports/trade_exceptions_python.csv
+      - name: Build Office artifacts
+        run: python src/build_artifacts.py

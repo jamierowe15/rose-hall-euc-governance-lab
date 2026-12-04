@@ -1,5 +1,5 @@
 {
     "vba_ran":  true,
-    "git_commit":  true,
+    "git_commit":  false,
     "tests_passed":  true
 }

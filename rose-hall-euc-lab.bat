@@ -78,57 +78,61 @@ if ($LASTEXITCODE -ne 0) { Warn 'pip install had a problem; the Office files ste
 
 # -----------------------------------------------------------------------------
 Step '2/9 Writing the lab files'
-Write-LabFile 'README.md' @'
-# Rose Hall EUC Governance Lab
+Write-LabFile 'LICENSE' @'
+MIT License
 
-Business analysis, automation and governance for end-user computing (EUC) in a wealth-operations setting.
+Copyright (c) 2026 Jamie Rowe
 
-The lab takes 12 EUC tools (Excel workbooks, VBA and Word macros, an Access database, Python scripts and a Power BI report)
-and:
-1. **Reviews them against an EUC governance standard** (8 rules: ownership, testing, review, version control,
-   access to client data, documentation, change logs), scores risk, and produces a remediation plan and escalation log.
-2. **Retires the riskiest macro:** the VBA "Daily Trade Exceptions Report" is rebuilt in Python with unit tests and masked
-   account numbers. A **parallel run** against the real macro in Excel proves both give identical results before cut-over.
-3. **Scales it:** the same logic as a **PySpark notebook for Databricks**.
-4. **Reports it:** star-schema data and DAX measures for a **Power BI** dashboard, plus an Excel register that a
-   **Power Apps** intake form is built on.
-5. **Documents it:** business requirements, current and future process flows, a change impact assessment,
-   a cross-training guide and a findings deck for Governance, Compliance and Audit partners.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Companion to [Montego Bay Wealth Ops Automation Lab](https://github.com/jamierowe15/montego-bay-wealth-ops-lab).
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-## Run it
-Double-click **`rose-hall-euc-lab.bat`** on Windows. It installs Python if needed, generates the data, runs the tests,
-runs the macro in Excel (if Excel is installed), runs the review and the parallel run, builds the Office files,
-commits to Git and prints a **requirements checklist** (`CHECKLIST.md`).
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+'@
+Write-LabFile 'requirements.txt' @'
+openpyxl>=3.1
+python-pptx>=0.6.23
+'@
+Write-LabFile '.github/workflows/ci.yml' @'
+name: CI
 
-## Results (sample data)
-| Measure | Result |
-|---|---|
-| EUC tools reviewed | 12 |
-| Governance gaps found | 31 |
-| Fully compliant tools | 4 |
-| Escalations | 8 |
-| Manual hours a year that could be automated | 2,080 |
-| VBA vs Python parallel run | 12 exceptions each, MATCH |
+on:
+  push:
+    branches: [main]
+  pull_request:
 
-## What's inside
-| Folder | Contents |
-|---|---|
-| `src/` | `euc_review.py` (governance review), `trade_exceptions.py` (macro replacement), `parity.py`, `build_artifacts.py`, `check_requirements.py` |
-| `tests/` | Unit tests for every trade rule, every governance rule, risk scoring and masking |
-| `vba/` | The legacy macro (`TradeExceptions.bas`) |
-| `excel/` | Macro workbook created and run by the lab |
-| `config/` | `governance_rules.json`, the EUC standard |
-| `reports/` | Gap report, risk register, remediation plan, escalations, automation opportunities, parity report, review workbook |
-| `databricks/` | PySpark notebook + run guide |
-| `powerbi/` | Star-schema CSVs, DAX measures, build guide |
-| `powerapps/` | `EUC_Register.xlsx` (Excel table for Power Apps) + build guide |
-| `docs/` | Requirements, process flows, change impact assessment, cross-training guide, demo script, findings deck |
-
-## Skills shown
-Business analysis and requirements, process improvement, Python, VBA, PySpark/Databricks, Power BI, Power Apps,
-EUC governance, controls testing, data privacy, risk escalation, change management, technical documentation.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate sample data
+        run: python src/generate_data.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Governance review
+        run: python src/euc_review.py
+      - name: Python macro replacement
+        run: python src/trade_exceptions.py data/trades.csv reports/trade_exceptions_python.csv
+      - name: Build Office artifacts
+        run: python src/build_artifacts.py
 '@
 Write-LabFile '.gitignore' @'
 __pycache__/
@@ -896,6 +900,395 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 '@
+Write-LabFile 'src/make_charts.py' @'
+"""Draws the README graphics as SVG (no extra libraries): banner, gaps by rule, risk by tool.
+Each SVG has its own light background so it reads well in GitHub light and dark mode."""
+import csv
+import json
+import os
+import sys
+from xml.sax.saxutils import escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(ROOT, "docs", "assets")
+NAVY, TEAL, CORAL, AMBER, GREEN, INK, MUTED = "#1F3864", "#2A9D8F", "#E76F51", "#F4A261", "#57A773", "#1B1B1B", "#5F6B7A"
+FONT = "Segoe UI, Helvetica, Arial, sans-serif"
+RATING_COLOR = {"High": CORAL, "Medium": AMBER, "Low": TEAL, "Compliant": GREEN}
+
+
+def save(name, svg):
+    os.makedirs(ASSETS, exist_ok=True)
+    with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as fh:
+        fh.write(svg)
+
+
+def banner(summary):
+    stats = [(str(summary["euc_count"]), "EUC tools reviewed"), (str(summary["gap_count"]), "control gaps found"),
+             (str(summary["escalations"]), "risks escalated"), (f"{summary['opportunity_hours']:,}", "hours/yr to automate")]
+    pills = []
+    for i, (num, label) in enumerate(stats):
+        x = 60 + i * 270
+        pills.append(f'<g class="pill" style="animation-delay:{0.25 + i * 0.15:.2f}s">'
+                     f'<rect x="{x}" y="166" width="250" height="84" rx="14" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.18"/>'
+                     f'<text x="{x + 22}" y="206" font-size="32" font-weight="700" fill="#FFFFFF">{escape(num)}</text>'
+                     f'<text x="{x + 22}" y="234" font-size="15" fill="#C9D7EE">{escape(label)}</text></g>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" font-family="{FONT}">
+  <style>
+    .pill {{ animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }}
+    .title {{ animation: fade .8s ease-out both; }}
+    @keyframes rise {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
+    @keyframes fade {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+    @keyframes drift {{ 0%,100% {{ transform: translate(0,0); }} 50% {{ transform: translate(-18px,10px); }} }}
+    .orb {{ animation: drift 9s ease-in-out infinite; }}
+    @media (prefers-reduced-motion: reduce) {{ .pill,.title,.orb {{ animation: none; }} }}
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101F3A"/><stop offset="1" stop-color="{NAVY}"/></linearGradient>
+    <radialGradient id="o1"><stop offset="0" stop-color="{TEAL}" stop-opacity=".55"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o2"><stop offset="0" stop-color="{AMBER}" stop-opacity=".45"/><stop offset="1" stop-color="{AMBER}" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#FFFFFF" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1200" height="290" rx="20" fill="url(#g)"/>
+  <rect width="1200" height="290" rx="20" fill="url(#grid)"/>
+  <circle class="orb" cx="1080" cy="40" r="190" fill="url(#o1)"/>
+  <circle class="orb" cx="840" cy="300" r="150" fill="url(#o2)" style="animation-delay:-4s"/>
+  <g class="title">
+    <text x="60" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="{TEAL}">BUSINESS ANALYSIS  &#183;  AUTOMATION  &#183;  EUC GOVERNANCE</text>
+    <text x="60" y="114" font-size="46" font-weight="800" fill="#FFFFFF">Rose Hall EUC Governance Lab</text>
+    <text x="60" y="146" font-size="19" fill="#C9D7EE">Find every risky spreadsheet, macro and script. Prove what's wrong. Fix it with tested automation.</text>
+  </g>
+  {"".join(pills)}
+</svg>'''
+
+
+def hbar(title, subtitle, rows, color_of, width=900, suffix=""):
+    """rows: list of (label, value, color_key)"""
+    bar_h, gap, left, top = 26, 12, 330, 86
+    height = top + len(rows) * (bar_h + gap) + 30
+    vmax = max([v for _, v, _ in rows] + [1])
+    span = width - left - 90
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="{FONT}">',
+             f'<rect width="{width}" height="{height}" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>',
+             f'<text x="28" y="42" font-size="22" font-weight="700" fill="{INK}">{escape(title)}</text>',
+             f'<text x="28" y="66" font-size="14" fill="{MUTED}">{escape(subtitle)}</text>',
+             '<style>.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}'
+             '.val{animation:fade .5s ease-out both}'
+             '@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
+             '@keyframes fade{from{opacity:0}to{opacity:1}}'
+             '@media (prefers-reduced-motion: reduce){.bar,.val{animation:none}}</style>']
+    for i, (label, value, key) in enumerate(rows):
+        y = top + i * (bar_h + gap)
+        w = max(4, int(span * value / vmax))
+        parts.append(f'<text x="{left - 12}" y="{y + 18}" font-size="14" fill="{INK}" text-anchor="end">{escape(label)}</text>')
+        parts.append(f'<rect x="{left}" y="{y}" width="{span}" height="{bar_h}" rx="6" fill="#F1F4F8"/>')
+        d = 0.15 + i * 0.07
+        parts.append(f'<rect class="bar" style="animation-delay:{d:.2f}s" x="{left}" y="{y}" width="{w}" height="{bar_h}" rx="6" fill="{color_of(key)}"/>')
+        parts.append(f'<text class="val" style="animation-delay:{d + 0.6:.2f}s" x="{left + w + 10}" y="{y + 18}" font-size="14" font-weight="700" fill="{INK}">{value}{suffix}</text>')
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def main():
+    with open(os.path.join(ROOT, "reports", "review_summary.json"), encoding="utf-8") as fh:
+        summary = json.load(fh)
+    with open(os.path.join(ROOT, "reports", "euc_risk_register.csv"), newline="", encoding="utf-8") as fh:
+        risk = list(csv.DictReader(fh))
+
+    save("banner.svg", banner(summary))
+
+    by_rule = sorted(summary["gaps_by_rule"].items(), key=lambda kv: kv[1], reverse=True)
+    save("gaps_by_rule.svg", hbar("Where the control gaps are", "Number of tools failing each governance rule",
+                                  [(k if len(k) <= 40 else k[:38] + "...", v, None) for k, v in by_rule], lambda _: NAVY))
+
+    top = sorted(risk, key=lambda r: int(r["risk_score"]), reverse=True)
+    save("risk_by_tool.svg", hbar("Risk score by tool", "Criticality weight x severity of open gaps (colour = rating)",
+                                  [(f'{r["euc_id"]}  {r["name"][:30]}', int(r["risk_score"]), r["risk_rating"]) for r in top],
+                                  lambda k: RATING_COLOR.get(k, NAVY)))
+    opp = sorted(risk, key=lambda r: int(r["annual_manual_hours"]), reverse=True)
+    opp = [r for r in opp if int(r["annual_manual_hours"]) >= 100]
+    save("hours_by_tool.svg", hbar("Where automation pays off", "Manual hours a year per tool (colour = risk rating)",
+                                   [(f'{r["euc_id"]}  {r["name"][:30]}', int(r["annual_manual_hours"]), r["risk_rating"]) for r in opp],
+                                   lambda k: RATING_COLOR.get(k, NAVY), suffix=" h"))
+    print("charts written to docs/assets")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+'@
+Write-LabFile 'src/build_readme.py' @'
+"""Writes README.md from the latest run: live numbers, checklist status and any screenshots you have added."""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = "jamierowe15/rose-hall-euc-governance-lab"
+
+
+def read(*parts):
+    path = os.path.join(ROOT, *parts)
+    return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+
+
+def first_png(folder):
+    d = os.path.join(ROOT, folder)
+    if not os.path.isdir(d):
+        return None
+    pngs = sorted(f for f in os.listdir(d) if f.lower().endswith(".png"))
+    return f"{folder}/{pngs[0]}" if pngs else None
+
+
+def main():
+    s = json.loads(read("reports", "review_summary.json"))
+    m = re.search(r"PASS (\d+)\s+\|\s+MANUAL (\d+)\s+\|\s+FAIL (\d+)", read("CHECKLIST.md"))
+    passed, manual, failed = (m.groups() if m else ("?", "?", "?"))
+    parity = read("reports", "parity_report.md")
+    parity_line = ("12 exceptions from each, **MATCH**" if "MATCH - safe" in parity
+                   else "run on a PC with Excel to produce the proof")
+
+    shots = [("Power BI dashboard", first_png("powerbi")), ("Power Apps registration app", first_png("powerapps")),
+             ("Databricks PySpark run", first_png("databricks"))]
+    shots = [(t, p) for t, p in shots if p]
+    shot_md = "\n".join(f"### {t}\n<img src=\"{p}\" alt=\"{t}\" width=\"100%\">\n" for t, p in shots) or \
+        "_Screenshots appear here automatically once added to `powerbi/`, `powerapps/` and `databricks/`._\n"
+
+    n_tests = read("tests", "test_lab.py").count("def test_")
+    color = "brightgreen" if failed == "0" else "red"
+    esc_rows = [l for l in read("reports", "escalations.md").splitlines() if l.startswith("|")][:6]
+    esc_preview = "\n".join(esc_rows) if esc_rows else "_Run the lab to generate._"
+    parity_preview = parity.strip() or "_Produced when the lab runs on a PC with Excel._"
+    opp_rows = [l for l in read("reports", "automation_opportunities.md").splitlines() if l.startswith("|")][:6]
+    opp_preview = "\n".join(opp_rows) if opp_rows else "_Run the lab to generate._"
+
+    demo = re.search(r"https?://\S+", read("docs", "demo-link.txt"))
+    demo_md = f"\n**[Watch the 5-minute walkthrough]({demo.group(0)})**\n" if demo else ""
+
+    readme = f"""<p align="center">
+  <img src="docs/assets/banner.svg" alt="Rose Hall EUC Governance Lab" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/{REPO}/actions/workflows/ci.yml"><img src="https://github.com/{REPO}/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/VBA-Excel-217346?logo=microsoftexcel&logoColor=white" alt="VBA">
+  <img src="https://img.shields.io/badge/PySpark-Databricks-FF3621?logo=databricks&logoColor=white" alt="PySpark">
+  <img src="https://img.shields.io/badge/Power%20BI-dashboard-F2C811?logo=powerbi&logoColor=black" alt="Power BI">
+  <img src="https://img.shields.io/badge/Power%20Apps-intake%20form-742774?logo=powerapps&logoColor=white" alt="Power Apps">
+  <a href="CHECKLIST.md"><img src="https://img.shields.io/badge/requirements-{passed}%20PASS%20%7C%20{failed}%20FAIL-{color}" alt="Requirements checklist"></a>
+  <img src="https://img.shields.io/badge/unit%20tests-{n_tests}-2A9D8F" alt="Unit tests">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="#results"><b>Results</b></a> &nbsp;&middot;&nbsp;
+  <a href="#how-it-works"><b>How it works</b></a> &nbsp;&middot;&nbsp;
+  <a href="#retiring-a-risky-macro"><b>Macro to Python</b></a> &nbsp;&middot;&nbsp;
+  <a href="#quick-start"><b>Run it</b></a> &nbsp;&middot;&nbsp;
+  <a href="docs/presentation/EUC_Governance_Review.pptx"><b>Findings deck</b></a>
+</p>
+{demo_md}
+> [!IMPORTANT]
+> **The problem:** operations teams run on spreadsheets, macros and scripts that nobody owns, nobody tests and anyone can open,
+> even when they hold client data. **This project finds them, measures the risk, escalates what can't wait,
+> and replaces the worst one with tested, governed automation without changing a single result.**
+
+---
+
+## Contents
+- [Overview](#overview)
+- [Results](#results)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [Governance standard](#governance-standard)
+- [Retiring a risky macro](#retiring-a-risky-macro)
+- [Screenshots](#screenshots)
+- [Skills demonstrated](#skills-demonstrated)
+- [Documentation](#documentation)
+- [Repository layout](#repository-layout)
+- [License](#license)
+
+## Overview
+Operations teams run on **end-user computing (EUC)** tools: Excel workbooks, VBA macros, Access databases and
+scripts that business users build themselves. They save time, but they often have no owner, no testing and open
+access to client data. This project works the way a business innovation team would:
+
+1. **Inventory** 12 EUC tools in a wealth-operations setting (account transfers, trade processing, cash, fees, statements).
+2. **Review** each one against an 8-rule EUC governance standard, **score risk** and **escalate** what needs Compliance or Governance & Control.
+3. **Find automation opportunities** ranked by manual hours saved.
+4. **Retire the riskiest macro:** rebuild it in **Python** with unit tests, prove identical results in a **parallel run** against the real **VBA** macro, and scale it in **PySpark on Databricks**.
+5. **Report and register:** **Power BI** dashboard for remediation tracking and a **Power Apps** form for registering new tools.
+6. **Document** requirements, process flows, change impact and a cross-training guide, plus a findings deck for partners.
+
+## Results
+| | |
+|---|---|
+| EUC tools reviewed | **{s['euc_count']}** |
+| Governance gaps found | **{s['gap_count']}** |
+| Tools fully compliant | **{s['compliant']}** |
+| Escalations raised | **{s['escalations']}** |
+| Manual hours a year that could be automated | **{s['opportunity_hours']:,}** |
+| VBA vs Python parallel run | {parity_line} |
+| Requirements checklist | **{passed} PASS** / {manual} MANUAL / {failed} FAIL ([details](CHECKLIST.md)) |
+
+<p align="center">
+  <img src="docs/assets/risk_by_tool.svg" alt="Risk score by tool" width="49%">
+  <img src="docs/assets/gaps_by_rule.svg" alt="Gaps by governance rule" width="49%">
+</p>
+<p align="center">
+  <img src="docs/assets/hours_by_tool.svg" alt="Manual hours a year per tool" width="70%">
+</p>
+
+<details>
+<summary><b>Sample: escalation log</b> (what goes to Compliance and Governance & Control)</summary>
+
+{esc_preview}
+
+Full log: [`reports/escalations.md`](reports/escalations.md)
+</details>
+
+<details>
+<summary><b>Sample: automation opportunities</b> (ranked by hours saved)</summary>
+
+{opp_preview}
+
+Full list: [`reports/automation_opportunities.md`](reports/automation_opportunities.md)
+</details>
+
+## How it works
+```mermaid
+flowchart LR
+    A[(EUC Register<br/>Excel / Power Apps)] --> B[euc_review.py<br/>8 governance rules]
+    B --> C[Gap report<br/>Risk register]
+    B --> D[Escalation log]
+    B --> E[Automation<br/>opportunities]
+    C --> F[Power BI<br/>dashboard]
+    E --> G[Retire EUC-001]
+    G --> H[VBA macro<br/>in Excel]
+    G --> I[Python replacement<br/>+ unit tests]
+    H --> J{{Parallel run}}
+    I --> J
+    J -->|MATCH| K[Cut over]
+    I --> L[PySpark on<br/>Databricks]
+```
+
+## Quick start
+**Windows:** download and double-click `rose-hall-euc-lab.bat`. It installs Python if needed, runs everything,
+drives Excel for the VBA step, commits to Git and prints the requirements checklist.
+
+**Any OS (Python only):**
+```bash
+pip install -r requirements.txt
+python src/generate_data.py
+python -m unittest discover -s tests -v
+python src/euc_review.py
+python src/trade_exceptions.py data/trades.csv reports/trade_exceptions_python.csv
+python src/build_artifacts.py
+```
+
+## Governance standard
+Defined in [`config/governance_rules.json`](config/governance_rules.json) and applied to every tool:
+
+| Rule | Check | Severity |
+|---|---|---|
+| G01 | Accountable owner assigned | High |
+| G02 | Backup owner for high-criticality tools | Medium |
+| G03 | Tested within 180 days (High) / 365 days (others) | High |
+| G04 | Reviewed in the last 365 days | Medium |
+| G05 | Version control for Medium/High tools | Medium |
+| G06 | Access restricted when client data is present | High |
+| G07 | Procedure documentation exists | Medium |
+| G08 | Change log for high-criticality tools | Medium |
+
+**Risk score** = criticality weight (High 3, Medium 2, Low 1) x sum of gap severities (High 3, Medium 2, Low 1).
+
+## Retiring a risky macro
+`EUC-001 Daily Trade Exceptions Report.xlsm` scored highest: 7 gaps, client data on an open share and overdue testing.
+
+| | Legacy VBA macro | Python replacement |
+|---|:---:|:---:|
+| Same exceptions found | baseline | :white_check_mark: proven by parallel run |
+| Version control | :x: file on a shared drive | :white_check_mark: Git |
+| Automated tests | :x: none | :white_check_mark: {n_tests} unit tests |
+| Account numbers masked | :x: | :white_check_mark: last 4 digits only |
+| Change control | :x: edited in place | :white_check_mark: impact assessment + rollback |
+| Scales to large volumes | :x: | :white_check_mark: PySpark on Databricks |
+
+<details>
+<summary><b>Parallel-run report</b></summary>
+
+{parity_preview}
+</details>
+
+| Step | Evidence |
+|---|---|
+| Legacy macro | [`vba/TradeExceptions.bas`](vba/TradeExceptions.bas), run in Excel by the lab |
+| Python replacement | [`src/trade_exceptions.py`](src/trade_exceptions.py): same 5 rules, masked account numbers |
+| Unit tests | [`tests/test_lab.py`](tests/test_lab.py) covers every rule and the masking |
+| Parallel run | [`reports/parity_report.md`](reports/parity_report.md) |
+| Scale-out | [`databricks/trade_exceptions_databricks.py`](databricks/trade_exceptions_databricks.py) (PySpark) |
+| Change control | [`docs/change-impact-assessment.md`](docs/change-impact-assessment.md) with rollback plan |
+
+## Screenshots
+{shot_md}
+## Skills demonstrated
+| Area | Where to look |
+|---|---|
+| Business analysis & requirements | [requirements](docs/requirements.md), [acceptance criteria](docs/requirements.md#8-acceptance-criteria) |
+| Process improvement | [current vs future process flows](docs/process-flows.md), [automation opportunities](reports/automation_opportunities.md) |
+| Python automation & testing | [`src/`](src), [`tests/`](tests) |
+| VBA | [`vba/TradeExceptions.bas`](vba/TradeExceptions.bas) |
+| PySpark / Databricks | [`databricks/`](databricks) |
+| Power BI | [`powerbi/`](powerbi): star schema + DAX |
+| Power Apps | [`powerapps/`](powerapps): EUC registration app |
+| EUC governance & controls | [rules](config/governance_rules.json), [gap report](reports/euc_gap_report.csv), [remediation plan](reports/remediation_plan.md) |
+| Data privacy & risk escalation | masking in [`src/trade_exceptions.py`](src/trade_exceptions.py), [escalation log](reports/escalations.md) |
+| Change management | [change impact assessment](docs/change-impact-assessment.md) |
+| Communication | [findings deck](docs/presentation/EUC_Governance_Review.pptx), [cross-training guide](docs/euc-registration-guide.md) |
+
+## Documentation
+| Document | Purpose |
+|---|---|
+| [Business requirements](docs/requirements.md) | Objectives, stakeholders, BR/FR/NFR, acceptance criteria |
+| [Process flows](docs/process-flows.md) | Current vs future state for trade exceptions and EUC registration |
+| [Change impact assessment](docs/change-impact-assessment.md) | Who is affected, risks, testing, rollback |
+| [Cross-training guide](docs/euc-registration-guide.md) | How to register and review an EUC tool |
+| [Remediation plan](reports/remediation_plan.md) | Every gap with the agreed fix, highest risk first |
+| [Escalation log](reports/escalations.md) | Issues raised to Compliance / Governance & Control |
+| [Automation opportunities](reports/automation_opportunities.md) | Ranked by hours saved, with recommended tool |
+| [Findings deck](docs/presentation/EUC_Governance_Review.pptx) | Six slides for Governance, Compliance and Audit partners |
+
+## Repository layout
+```
+config/        EUC governance standard (rules G01-G08)
+data/          sample EUC inventory and trades
+src/           review, macro replacement, parity check, Office builders, checklist
+tests/         unit tests
+vba/           legacy macro source
+excel/         macro workbook produced by the lab
+databricks/    PySpark notebook + run guide
+powerbi/       star-schema CSVs, DAX measures, build guide
+powerapps/     EUC_Register.xlsx (Excel table for Power Apps) + build guide
+reports/       gap report, risk register, escalations, remediation plan, parity report
+docs/          requirements, process flows, impact assessment, guides, deck, charts
+```
+
+> [!NOTE]
+> All people, tools, accounts and trades in this repository are fictional sample data.
+
+## License
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Jamie Rowe.
+"""
+    with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as fh:
+        fh.write(readme)
+    print("README.md updated")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+'@
 Write-LabFile 'tests/test_lab.py' @'
 import os
 import sys
@@ -1548,6 +1941,8 @@ Save-Status
 # -----------------------------------------------------------------------------
 Step '8/9 Requirements checklist'
 [void](Run-Py @('src\check_requirements.py'))
+[void](Run-Py @('src\make_charts.py'))
+[void](Run-Py @('src\build_readme.py'))
 if ($gitCommit) { git add -A 2>$null; git commit -q -m 'Update checklist and reports' 2>$null | Out-Null }
 
 # -----------------------------------------------------------------------------
@@ -1581,6 +1976,7 @@ if ($gitCommit) {
                 if ([bool](git remote 2>$null)) { git push -u origin main }
                 else { gh repo create $LabName --public --source . --remote origin --push }
                 if ($LASTEXITCODE -eq 0) {
+                    gh repo edit --description 'EUC governance review and automation for wealth operations: Python, VBA, PySpark/Databricks, Power BI, Power Apps' --add-topic 'euc-governance,business-analysis,process-automation,python,vba,pyspark,databricks,power-bi,power-apps,data-governance' 2>$null | Out-Null
                     $url = gh repo view --json url -q .url 2>$null
                     Ok "published: $url"
                 } else { Warn 'push failed - see the message above' }
