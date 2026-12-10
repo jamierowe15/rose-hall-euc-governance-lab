@@ -137,7 +137,7 @@ python src/trade_exceptions.py data/trades.csv reports/trade_exceptions_python.c
 python src/build_artifacts.py
 ```
 
-## 🔹 Governance standard
+## 📐 Governance standard
 Defined in [`config/governance_rules.json`](config/governance_rules.json) and applied to every tool:
 
 | Rule | Check | Severity |
@@ -187,7 +187,7 @@ Defined in [`config/governance_rules.json`](config/governance_rules.json) and ap
 ## 🖼️ Screenshots
 _Screenshots appear here automatically once added to `powerbi/`, `powerapps/` and `databricks/`._
 
-## 🖼️ Skills demonstrated
+## 🎯 Skills demonstrated
 | Area | Where to look |
 |---|---|
 | Business analysis & requirements | [requirements](docs/requirements.md), [acceptance criteria](docs/requirements.md#8-acceptance-criteria) |
