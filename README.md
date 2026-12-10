@@ -31,6 +31,11 @@
 
 ---
 
+<!-- polish:demo:start -->
+<p align="center"><img src=".github/assets/terminal.svg" alt="Lab run: every check passing" width="85%"></p>
+<p align="center"><sub>Real results from <a href="CHECKLIST.md"><code>CHECKLIST.md</code></a></sub></p>
+<!-- polish:demo:end -->
+
 ## 📑 Contents
 - [Overview](#-overview)
 - [Results](#-results)
