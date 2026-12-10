@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <p align="center">
   <img src="docs/assets/banner.svg" alt="Rose Hall EUC Governance Lab" width="100%">
 </p>
@@ -15,10 +17,10 @@
 </p>
 
 <p align="center">
-  <a href="#results"><b>Results</b></a> &nbsp;&middot;&nbsp;
-  <a href="#how-it-works"><b>How it works</b></a> &nbsp;&middot;&nbsp;
-  <a href="#retiring-a-risky-macro"><b>Macro to Python</b></a> &nbsp;&middot;&nbsp;
-  <a href="#quick-start"><b>Run it</b></a> &nbsp;&middot;&nbsp;
+  <a href="#-results"><b>Results</b></a> &nbsp;&middot;&nbsp;
+  <a href="#-how-it-works"><b>How it works</b></a> &nbsp;&middot;&nbsp;
+  <a href="#-retiring-a-risky-macro"><b>Macro to Python</b></a> &nbsp;&middot;&nbsp;
+  <a href="#-quick-start"><b>Run it</b></a> &nbsp;&middot;&nbsp;
   <a href="docs/presentation/EUC_Governance_Review.pptx"><b>Findings deck</b></a>
 </p>
 
@@ -29,20 +31,20 @@
 
 ---
 
-## Contents
-- [Overview](#overview)
-- [Results](#results)
-- [How it works](#how-it-works)
-- [Quick start](#quick-start)
-- [Governance standard](#governance-standard)
-- [Retiring a risky macro](#retiring-a-risky-macro)
-- [Screenshots](#screenshots)
-- [Skills demonstrated](#skills-demonstrated)
-- [Documentation](#documentation)
-- [Repository layout](#repository-layout)
-- [License](#license)
+## 📑 Contents
+- [Overview](#-overview)
+- [Results](#-results)
+- [How it works](#-how-it-works)
+- [Quick start](#-quick-start)
+- [Governance standard](#-governance-standard)
+- [Retiring a risky macro](#-retiring-a-risky-macro)
+- [Screenshots](#-screenshots)
+- [Skills demonstrated](#-skills-demonstrated)
+- [Documentation](#-documentation)
+- [Repository layout](#-repository-layout)
+- [License](#-license)
 
-## Overview
+## 🔹 Overview
 Operations teams run on **end-user computing (EUC)** tools: Excel workbooks, VBA macros, Access databases and
 scripts that business users build themselves. They save time, but they often have no owner, no testing and open
 access to client data. This project works the way a business innovation team would:
@@ -54,7 +56,7 @@ access to client data. This project works the way a business innovation team wou
 5. **Report and register:** **Power BI** dashboard for remediation tracking and a **Power Apps** form for registering new tools.
 6. **Document** requirements, process flows, change impact and a cross-training guide, plus a findings deck for partners.
 
-## Results
+## 📊 Results
 | | |
 |---|---|
 | EUC tools reviewed | **12** |
@@ -99,7 +101,7 @@ Full log: [`reports/escalations.md`](reports/escalations.md)
 Full list: [`reports/automation_opportunities.md`](reports/automation_opportunities.md)
 </details>
 
-## How it works
+## ⚙️ How it works
 ```mermaid
 flowchart LR
     A[(EUC Register<br/>Excel / Power Apps)] --> B[euc_review.py<br/>8 governance rules]
@@ -116,7 +118,7 @@ flowchart LR
     I --> L[PySpark on<br/>Databricks]
 ```
 
-## Quick start
+## 🚀 Quick start
 **Windows:** download and double-click `rose-hall-euc-lab.bat`. It installs Python if needed, runs everything,
 drives Excel for the VBA step, commits to Git and prints the requirements checklist.
 
@@ -130,7 +132,7 @@ python src/trade_exceptions.py data/trades.csv reports/trade_exceptions_python.c
 python src/build_artifacts.py
 ```
 
-## Governance standard
+## 🔹 Governance standard
 Defined in [`config/governance_rules.json`](config/governance_rules.json) and applied to every tool:
 
 | Rule | Check | Severity |
@@ -146,7 +148,7 @@ Defined in [`config/governance_rules.json`](config/governance_rules.json) and ap
 
 **Risk score** = criticality weight (High 3, Medium 2, Low 1) x sum of gap severities (High 3, Medium 2, Low 1).
 
-## Retiring a risky macro
+## 🔹 Retiring a risky macro
 `EUC-001 Daily Trade Exceptions Report.xlsm` scored highest: 7 gaps, client data on an open share and overdue testing.
 
 | | Legacy VBA macro | Python replacement |
@@ -177,10 +179,10 @@ Defined in [`config/governance_rules.json`](config/governance_rules.json) and ap
 | Scale-out | [`databricks/trade_exceptions_databricks.py`](databricks/trade_exceptions_databricks.py) (PySpark) |
 | Change control | [`docs/change-impact-assessment.md`](docs/change-impact-assessment.md) with rollback plan |
 
-## Screenshots
+## 🖼️ Screenshots
 _Screenshots appear here automatically once added to `powerbi/`, `powerapps/` and `databricks/`._
 
-## Skills demonstrated
+## 🖼️ Skills demonstrated
 | Area | Where to look |
 |---|---|
 | Business analysis & requirements | [requirements](docs/requirements.md), [acceptance criteria](docs/requirements.md#8-acceptance-criteria) |
@@ -195,7 +197,7 @@ _Screenshots appear here automatically once added to `powerbi/`, `powerapps/` an
 | Change management | [change impact assessment](docs/change-impact-assessment.md) |
 | Communication | [findings deck](docs/presentation/EUC_Governance_Review.pptx), [cross-training guide](docs/euc-registration-guide.md) |
 
-## Documentation
+## 📚 Documentation
 | Document | Purpose |
 |---|---|
 | [Business requirements](docs/requirements.md) | Objectives, stakeholders, BR/FR/NFR, acceptance criteria |
@@ -207,7 +209,7 @@ _Screenshots appear here automatically once added to `powerbi/`, `powerapps/` an
 | [Automation opportunities](reports/automation_opportunities.md) | Ranked by hours saved, with recommended tool |
 | [Findings deck](docs/presentation/EUC_Governance_Review.pptx) | Six slides for Governance, Compliance and Audit partners |
 
-## Repository layout
+## 📁 Repository layout
 ```
 config/        EUC governance standard (rules G01-G08)
 data/          sample EUC inventory and trades
@@ -225,5 +227,18 @@ docs/          requirements, process flows, impact assessment, guides, deck, cha
 > [!NOTE]
 > All people, tools, accounts and trades in this repository are fictional sample data.
 
-## License
+## 📄 License
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Jamie Rowe.
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Scheduled pipeline runs with alerts
+- [ ] Dashboard of results and exceptions
+- [ ] More data-quality rules
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
