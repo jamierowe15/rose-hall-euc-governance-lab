@@ -6,13 +6,13 @@
 
 <p align="center">
   <a href="https://github.com/jamierowe15/rose-hall-euc-governance-lab/actions/workflows/ci.yml"><img src="https://github.com/jamierowe15/rose-hall-euc-governance-lab/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/VBA-Excel-217346?logo=microsoftexcel&logoColor=white" alt="VBA">
-  <img src="https://img.shields.io/badge/PySpark-Databricks-FF3621?logo=databricks&logoColor=white" alt="PySpark">
-  <img src="https://img.shields.io/badge/Power%20BI-dashboard-F2C811?logo=powerbi&logoColor=black" alt="Power BI">
-  <img src="https://img.shields.io/badge/Power%20Apps-intake%20form-742774?logo=powerapps&logoColor=white" alt="Power Apps">
+  <a href="src"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python"></a>
+  <a href="vba/TradeExceptions.bas"><img src="https://img.shields.io/badge/VBA-Excel-217346?logo=microsoftexcel&logoColor=white" alt="VBA"></a>
+  <a href="databricks/trade_exceptions_databricks.py"><img src="https://img.shields.io/badge/PySpark-Databricks-FF3621?logo=databricks&logoColor=white" alt="PySpark"></a>
+  <a href="powerbi/BUILD-GUIDE.md"><img src="https://img.shields.io/badge/Power%20BI-dashboard-F2C811?logo=powerbi&logoColor=black" alt="Power BI"></a>
+  <a href="powerapps/BUILD-GUIDE.md"><img src="https://img.shields.io/badge/Power%20Apps-intake%20form-742774?logo=powerapps&logoColor=white" alt="Power Apps"></a>
   <a href="CHECKLIST.md"><img src="https://img.shields.io/badge/requirements-19%20PASS%20%7C%200%20FAIL-brightgreen" alt="Requirements checklist"></a>
-  <img src="https://img.shields.io/badge/unit%20tests-14-2A9D8F" alt="Unit tests">
+  <a href="tests/test_lab.py"><img src="https://img.shields.io/badge/unit%20tests-14-2A9D8F" alt="Unit tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
 </p>
 
